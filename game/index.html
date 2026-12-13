@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner Tactics</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="banner-mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Ember Banner Tactics</h1>
+      <p id="chapter-line">Chapter 1 · The Ford of Cinders</p>
+    </div>
+  </div>
+  <div id="phase-box">
+    <div id="phase-label">Player Phase</div>
+    <div id="round-label">Round 1</div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-help" type="button">? Help <kbd>H</kbd></button>
+    <button id="btn-sound" type="button">Sound: Off</button>
+    <button id="btn-restart" type="button">Restart</button>
+    <button id="btn-end" type="button" class="primary">End Turn <kbd>E</kbd></button>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="768" height="576" aria-label="Tactics grid"></canvas>
+    <div id="board-caption">
+      <span><i class="sw move"></i>Move</span>
+      <span><i class="sw range"></i>Attack range</span>
+      <span><i class="sw path"></i>Path</span>
+      <span id="objective">Objective: defeat the Ashen warband — every enemy on the map.</span>
+    </div>
+    <div id="overlay" hidden></div>
+  </section>
+
+  <aside id="sidebar">
+    <section class="panel" id="turn-panel">
+      <h2>Turn Order <span>by speed</span></h2>
+      <ol id="turn-order"></ol>
+    </section>
+
+    <section class="panel" id="unit-panel">
+      <h2>Unit Detail</h2>
+      <div id="unit-detail">Select a blue unit to see its move, range and ability.</div>
+      <div id="unit-actions">
+        <button id="btn-special" type="button" disabled>Special</button>
+        <button id="btn-wait" type="button" disabled>Wait</button>
+        <button id="btn-cancel" type="button" disabled>Cancel <kbd>Esc</kbd></button>
+      </div>
+    </section>
+
+    <section class="panel" id="forecast-panel">
+      <h2>Combat Forecast</h2>
+      <div id="forecast">Hover or target an enemy in range to preview damage.</div>
+    </section>
+
+    <section class="panel grow" id="log-panel">
+      <h2>Battle Log</h2>
+      <div id="log" aria-live="polite"></div>
+    </section>
+  </aside>
+</main>
+
+<footer id="hintbar">
+  <span><b>Mouse</b> click unit → blue tile to move → red enemy to attack</span>
+  <span><b>Arrows / WASD</b> cursor</span>
+  <span><b>Enter</b> confirm</span>
+  <span><b>Tab</b> next unit</span>
+  <span><b>E</b> end turn</span>
+  <span><b>H</b> help</span>
+</footer>
+
+<div id="help" hidden>
+  <div class="help-card">
+    <h2>How to play</h2>
+    <p>Lead the five Ember Banner heroes across three maps. On your phase each hero may
+    move once and attack once, in any order. Then the Ashen warband moves and strikes back.
+    Defeat every enemy to clear the map; if all heroes fall, the banner falls.</p>
+    <ul>
+      <li><b>Blue tiles</b> are reachable this turn (terrain costs movement). <b>Red tiles</b> are in attack range.</li>
+      <li><b>Forest</b> costs 2 to enter, +2 defence. <b>Hill</b> costs 2, +1 defence and +1 range for ranged units standing on it.</li>
+      <li><b>Water and walls</b> block movement. <b>Bridges and forts</b> are safe ground; a fort heals its occupant each round.</li>
+      <li>Archers and mages cannot attack adjacent foes — keep a screen of steel in front of them.</li>
+      <li>Each hero has a <b>Special</b> ability (3-round cooldown): Shield Wall, Piercing Volley, Ember Nova, Gale Charge, Mending Light.</li>
+      <li>Enemies hunt the weakest hero they can reach. The warlord hits hardest — focus him down together.</li>
+    </ul>
+    <p class="keys">Click / tap to select, move and attack · Arrows or WASD move the cursor ·
+    Enter/Space confirm · Tab cycles heroes · E ends the turn · Esc cancels · H toggles this help</p>
+    <button id="btn-close-help" type="button" class="primary">Back to battle</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
