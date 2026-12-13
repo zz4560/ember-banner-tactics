@@ -1,0 +1,6 @@
+[
+  { "name": "1-move-range.jpg", "query": "?shot=move" },
+  { "name": "2-turn-order.jpg", "query": "?shot=detail" },
+  { "name": "3-mid-battle.jpg", "query": "?shot=battle" },
+  { "name": "4-victory.jpg", "query": "?shot=victory" }
+]
